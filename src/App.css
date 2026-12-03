@@ -1,41 +1,186 @@
-#root {
-  max-width: 1280px;
+.site-header {
+  border-top: 6px solid #a82b31;
+  border-bottom: 1px solid #dedede;
+}
+
+.header-content {
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  padding: 6px 0;
+  color: #555;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+nav a.active {
+  color: #a82b31;
+  border-bottom-color: #a82b31;
+}
+
+main {
+  max-width: 1160px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.page-intro {
+  margin-bottom: 40px;
+  color: #626262;
+}
+
+.books {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 24px;
+}
+
+.book {
+  width: calc((100% - 96px) / 5);
+  color: #252525;
+  text-decoration: none;
+}
+
+.book-cover {
+  height: 250px;
+  padding: 16px;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-cover img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.book h2 {
+  margin: 16px 0 4px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.book p, .publication {
+  color: #626262;
+  font-size: 0.9rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 32px;
+}
+
+.book-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.book-details > img {
+  width: 30%;
+}
+
+.book-details > div {
+  flex: 1;
+}
+
+.description {
+  margin-top: 28px;
+  font-size: 1.1rem;
+  white-space: pre-line;
+}
+
+.quotes {
+  max-width: 800px;
+}
+
+blockquote {
+  margin: 0 0 28px;
+  padding: 8px 0 8px 24px;
+  border-left: 3px solid #a82b31;
+}
+
+blockquote p {
+  margin-bottom: 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.4rem;
+}
+
+cite {
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+footer {
+  padding: 24px;
+  border-top: 1px solid #dedede;
+  color: #626262;
   text-align: center;
+  font-size: 0.85rem;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+@media (max-width: 900px) {
+  .book {
+    width: calc((100% - 48px) / 3);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+@media (max-width: 600px) {
+  .header-content {
+    flex-direction: column;
+    gap: 12px;
   }
-}
 
-.card {
-  padding: 2em;
-}
+  main {
+    padding: 32px 20px;
+  }
 
-.read-the-docs {
-  color: #888;
+  h1 {
+    font-size: 2rem;
+  }
+
+  .books {
+    gap: 28px 16px;
+  }
+
+  .book {
+    width: calc((100% - 16px) / 2);
+  }
+
+  .book-cover {
+    height: 210px;
+    padding: 12px;
+  }
+
+  .book-details {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .book-details > img {
+    width: 70%;
+    max-width: 280px;
+    align-self: center;
+  }
 }
